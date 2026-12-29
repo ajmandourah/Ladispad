@@ -1,5 +1,6 @@
 //#include "ladis.h"
 #include QMK_KEYBOARD_H
+#include "screen.h"
 
 #define _BL 0
 #define _FL 1
@@ -47,7 +48,12 @@ static void render_logo(void) {
 
 
 bool oled_task_user(void) {
-    render_logo();
-  return false;
+    screen_task(render_logo);
+    return false;
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    screen_key_event(record->event.key.row, record->event.key.col, keycode, record->event.pressed);
+    return true;
 }
 

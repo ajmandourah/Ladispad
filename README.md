@@ -46,6 +46,17 @@ Included are the SVG files for the acrylic cases I made for the pad. You can las
 - Either download the hex file from the release page and flash it before assembling the case (short the RESET and GND pins as I have not added a dedicated reset button, will be added in the future), or you can also edit the QMK keymap file in the repo for more customizability. Clone the repo if that is the case.
 - Enjoy your new macropad
 
+## 🖥 Showing things on the screen from a PC:
+
+The Vial keymap lets a PC app draw on the OLED. [AppKeys](https://github.com/jsmilie/appkeys) uses it to show the key you pressed, the active profile and the layer. Keys and encoders still work in Vial as before.
+
+- `ladis_vial_screen.hex` is the ready-made firmware. `ladis_vial.hex` is the older one without screen support.
+- **Save your layout in Vial first (File > Save current layout).** Flashing can reset it.
+- Without an app the logo shows for a minute after the last key press, then the screen turns off to protect the OLED.
+- The messages are described in `keymaps/vial/screen.h`.
+- To build it, copy this repo to `keyboards/ladis` in vial-qmk and run `make ladis:vial`. The included file was built with vial-qmk from September 2022.
+- `sh tests/run.sh` in QMK MSYS checks the screen code on the PC.
+
 ## 📷 Images:
 
 ![](/images/20211129_065114-01.jpeg) 
